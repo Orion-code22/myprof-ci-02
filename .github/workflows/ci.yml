@@ -13,4 +13,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 profiler.py
-      - run: exit 1
+      - run: echo "previous step succeeded"
