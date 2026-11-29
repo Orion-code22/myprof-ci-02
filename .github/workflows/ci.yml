@@ -15,5 +15,10 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: echo "Python version=$PYTHON_VERSION"
+      - id: revision
+        run: echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - env:
+          TEST_SHA: ${{ steps.revision.outputs.sha }}
+        run: echo "$TEST_SHA"
       - run: python3 profiler.py
       - run: echo "previous step succeeded"
