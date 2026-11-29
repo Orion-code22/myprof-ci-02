@@ -56,4 +56,6 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: |
-          echo "unit succeeded; now build starts"
+          mkdir -p build &&
+          c++ -std=c++11 summary.cpp -o build/native_sum &&
+          ./build/native_sum
