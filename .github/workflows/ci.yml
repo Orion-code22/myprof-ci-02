@@ -33,9 +33,9 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: |
-          python3 -m pip install ruff==0.9.10
+          python3 -m pip install ruff==0.9.10 pre-commit==4.1.0
       - run: |
-          python3 -m ruff check --config ruff.toml .
+          pre-commit run --all-files
   unit:
     needs: [detect]
     if: needs.detect.outputs.need_build == 'yes'
