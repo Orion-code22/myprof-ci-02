@@ -6,6 +6,7 @@ permissions:
   contents: read
 env:
   PYTHON_VERSION: "3.11"
+  SOURCE_SHA: ${{ github.sha }}
 jobs:
   detect:
     runs-on: ubuntu-24.04
@@ -59,3 +60,5 @@ jobs:
           mkdir -p build &&
           c++ -std=c++11 summary.cpp -o build/native_sum &&
           ./build/native_sum
+      - run: |
+          python3 package_artifact.py
